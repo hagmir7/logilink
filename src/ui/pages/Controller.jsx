@@ -646,7 +646,6 @@ function Controller() {
                       transition-colors 
                       duration-150 
                       ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
-                      ${locked ? 'opacity-60' : ''}
                     `}
                   >
                     <td className='px-2 py-1 whitespace-nowrap border-r border-gray-100'>

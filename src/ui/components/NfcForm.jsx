@@ -205,25 +205,29 @@ const Step3 = () => (
   </div>
 );
 
-const Step4 = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-    <Form.Item label="Causes probables" name="causes_probables" rules={[{ required: true }]} className="md:col-span-2">
-      <TextArea rows={3} />
-    </Form.Item>
-    <Form.Item label="Cause principale" name="cause_principale" rules={[{ required: true }]} className="md:col-span-2">
-      <TextArea rows={3} />
-    </Form.Item>
-    <Form.Item label="Action corrective" name="action_corrective" rules={[{ required: true }]} className="md:col-span-2">
-      <TextArea rows={3} />
-    </Form.Item>
-    <Form.Item label="Responsable" name="responsable_action_corrective" rules={[{ required: true }]}>
-      <Input />
-    </Form.Item>
-    <Form.Item label="Date prévisionnelle" name="date_previsionnelle" rules={[{ required: true }]}>
-      <DatePicker locale={locale}  className="w-full" format="DD/MM/YYYY" />
-    </Form.Item>
-  </div>
-);
+const Step4 = ({form}) => {
+  const existing = form.getFieldValue("date_previsionnelle");
+  return (
+
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
+      <Form.Item label="Causes probables" name="causes_probables" rules={[{ required: true }]} className="md:col-span-2">
+        <TextArea rows={3} />
+      </Form.Item>
+      <Form.Item label="Cause principale" name="cause_principale" rules={[{ required: true }]} className="md:col-span-2">
+        <TextArea rows={3} />
+      </Form.Item>
+      <Form.Item label="Action corrective" name="action_corrective" rules={[{ required: true }]} className="md:col-span-2">
+        <TextArea rows={3} />
+      </Form.Item>
+      <Form.Item label="Responsable" name="responsable_action_corrective" rules={[{ required: true }]}>
+        <Input />
+      </Form.Item>
+      <Form.Item label="Date prévisionnelle" name="date_previsionnelle" rules={[{ required: true }]}>
+        <DatePicker locale={locale} className="w-full" format="DD/MM/YYYY" disabled={!!existing} />
+      </Form.Item>
+    </div>
+  )
+};
 
 const Step5 = () => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
@@ -362,6 +366,7 @@ export default function NcfForm() {
       .then(({ data: res }) => {
         const record = res.data || res;
         form.setFieldsValue(toFormValues(record));
+        setEditingId(record.id ?? id);          // 👈 add this
         setSavedRef(record.reference ?? "");
         setCurrent(Math.max(0, (record.current_step || 1) - 1));
       })
