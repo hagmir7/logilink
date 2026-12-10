@@ -294,7 +294,6 @@ export default function CheckListModal({ document_id, open, setOpen, reload }) {
             <Form.Item
               name="total_articles"
               label={<span className="text-xs font-medium text-gray-600 w-full">Nombre d’articles contrôlés</span>}
-              rules={[{ required: true, message: 'Articles contrôlés est requise' }]}
             >
               <InputNumber style={{width : "100%"}} min="1" max='200' className="w-full" placeholder='Articles contrôlés' />
             </Form.Item>

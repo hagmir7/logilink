@@ -40,7 +40,8 @@ export function getExped(exp) {
     11: 'C YASSIN',
     12: 'GHAZALA',
     13: 'GISNAD',
-    10: 'STILEMOBILI',
+    14: 'STILEMOBILI',
+    15: 'STILEMOBILI'
   }
 
   return expedMap[exp] || 'N/A'
