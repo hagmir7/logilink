@@ -205,29 +205,25 @@ const Step3 = () => (
   </div>
 );
 
-const Step4 = ({form}) => {
-  const existing = form.getFieldValue("date_previsionnelle");
-  return (
-
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-      <Form.Item label="Causes probables" name="causes_probables" rules={[{ required: true }]} className="md:col-span-2">
-        <TextArea rows={3} />
-      </Form.Item>
-      <Form.Item label="Cause principale" name="cause_principale" rules={[{ required: true }]} className="md:col-span-2">
-        <TextArea rows={3} />
-      </Form.Item>
-      <Form.Item label="Action corrective" name="action_corrective" rules={[{ required: true }]} className="md:col-span-2">
-        <TextArea rows={3} />
-      </Form.Item>
-      <Form.Item label="Responsable" name="responsable_action_corrective" rules={[{ required: true }]}>
-        <Input />
-      </Form.Item>
-      <Form.Item label="Date prévisionnelle" name="date_previsionnelle" rules={[{ required: true }]}>
-        <DatePicker locale={locale} className="w-full" format="DD/MM/YYYY" disabled={!!existing} />
-      </Form.Item>
-    </div>
-  )
-};
+const Step4 = () => (
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
+    <Form.Item label="Causes probables" name="causes_probables" rules={[{ required: true }]} className="md:col-span-2">
+      <TextArea rows={3} />
+    </Form.Item>
+    <Form.Item label="Cause principale" name="cause_principale" rules={[{ required: true }]} className="md:col-span-2">
+      <TextArea rows={3} />
+    </Form.Item>
+    <Form.Item label="Action corrective" name="action_corrective" rules={[{ required: true }]} className="md:col-span-2">
+      <TextArea rows={3} />
+    </Form.Item>
+    <Form.Item label="Responsable" name="responsable_action_corrective" rules={[{ required: true }]}>
+      <Input />
+    </Form.Item>
+    <Form.Item label="Date prévisionnelle" name="date_previsionnelle" rules={[{ required: true }]}>
+      <DatePicker locale={locale} className="w-full" format="DD/MM/YYYY" />
+    </Form.Item>
+  </div>
+);
 
 const Step5 = () => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
@@ -315,10 +311,10 @@ const Step6 = () => (
 const STEPS = [
   { title: "Informations", desc: "Générales",      icon: <FileTextOutlined />,    C: Step1 },
   { title: "Description",  desc: "Non-conformité", icon: <SearchOutlined />,      C: Step2 },
-  { title: "Traitement",   desc: "Immédiat",        icon: <ToolOutlined />,        C: Step3 },
-  { title: "Analyse",      desc: "Des causes",      icon: <ExperimentOutlined />,  C: Step4 },
-  { title: "Suivi",        desc: "Efficacité",      icon: <AuditOutlined />,       C: Step5 },
-  { title: "Décision",     desc: "Finale",          icon: <CheckCircleOutlined />, C: Step6 },
+  { title: "Traitement",   desc: "Immédiat",       icon: <ToolOutlined />,        C: Step3 },
+  { title: "Analyse",      desc: "Des causes",     icon: <ExperimentOutlined />,  C: Step4 },
+  { title: "Suivi",        desc: "Efficacité",     icon: <AuditOutlined />,       C: Step5 },
+  { title: "Décision",     desc: "Finale",         icon: <CheckCircleOutlined />, C: Step6 },
 ];
 
 /* ══════════════════════════════════════════════════════════════
@@ -366,7 +362,7 @@ export default function NcfForm() {
       .then(({ data: res }) => {
         const record = res.data || res;
         form.setFieldsValue(toFormValues(record));
-        setEditingId(record.id ?? id);          // 👈 add this
+        setEditingId(record.id ?? id);
         setSavedRef(record.reference ?? "");
         setCurrent(Math.max(0, (record.current_step || 1) - 1));
       })
@@ -491,7 +487,6 @@ export default function NcfForm() {
       >
         <div className="max-w-5xl mx-auto">
 
-
           {/* Page title */}
           <div className="flex items-center mb-4 gap-2">
             <h1
@@ -501,7 +496,6 @@ export default function NcfForm() {
               Fiche NC Fournisseur
             </h1>
 
-
             <div
               className="inline-flex items-center gap-2 px-2 py-1 rounded-full text-[12px] font-semibold uppercase"
               style={{ background: "#1e3a5f", color: "#fff" }}
@@ -509,7 +503,6 @@ export default function NcfForm() {
               <FileTextOutlined />
               {editingId ? `Modifier — ${savedRef || `#${editingId}`}` : "Nouvelle fiche"}
             </div>
-            
           </div>
 
           {/* Stepper */}
