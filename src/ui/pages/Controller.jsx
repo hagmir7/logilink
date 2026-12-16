@@ -245,29 +245,31 @@ function Controller() {
   }
 
   const transfer = async () => {
-    setTransferSpin(true)
     const selectedItems = getSelectedItems()
 
-    if (selectedRoles && selectedItems.length > 0) {
-      const transferData = {
+    if (!selectedRoles) {
+      message.warning('Veuillez choisir une destination')
+      return
+    }
+    if (selectedItems.length === 0) {
+      message.warning('Aucun article sélectionné')
+      return
+    }
+
+    setTransferSpin(true)
+    try {
+      const response = await api.post('docentetes/transfer', {
         roles: selectedRoles,
         lines: selectedItems,
-      }
-
-      try {
-        const response = await api.post('docentetes/transfer', transferData)
-        setSelectedRoles(null)
-        setSelected({})
-        fetchData()
-        message.success(response.data.message ?? 'Transfert réussi')
-      } catch (error) {
-        console.error('Transfer failed:', error)
-        message.error(error.response?.data?.message ?? 'Erreur lors du transfert')
-      } finally {
-        setTransferSpin(false)
-      }
-    } else {
-      message.warning('Aucun article sélectionné')
+      })
+      setSelectedRoles(null)
+      setSelected({})
+      fetchData()
+      message.success(response.data.message ?? 'Transfert réussi')
+    } catch (error) {
+      console.error('Transfer failed:', error)
+      message.error(error.response?.data?.message ?? 'Erreur lors du transfert')
+    } finally {
       setTransferSpin(false)
     }
   }
